@@ -1,10 +1,19 @@
+
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
 import { useEffect, useState } from "react";
 
+// Certification Type
+interface Certification {
+  id: number;
+  title: string;
+  issuer: string;
+  date: string;
+  image: string;
+}
 
-const certifications = [
+const certifications: Certification[] = [
   {
     id: 1,
     title: "Influencer Marketing Campaign Certification",
@@ -64,11 +73,13 @@ const certifications = [
 ];
 
 export default function CertificationsSection() {
-  const [selectedCertificate, setSelectedCertificate] = useState(null);
+  // Properly define useState type
+  const [selectedCertificate, setSelectedCertificate] =
+    useState<Certification | null>(null);
 
-  // ESC Click Modal close functionality
+  // ESC key modal close functionality
   useEffect(() => {
-    const handleEscape = (event) => {
+    const handleEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedCertificate(null);
       }
@@ -116,7 +127,7 @@ export default function CertificationsSection() {
                 role="button"
                 tabIndex={0}
                 aria-label={`View ${certificate.title}`}
-                onKeyDown={(e) => {
+                onKeyDown={(e: React.KeyboardEvent<HTMLDivElement>) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     setSelectedCertificate(certificate);
@@ -169,7 +180,9 @@ export default function CertificationsSection() {
 
           <div
             className="certificate-modal-content"
-            onClick={(e) => e.stopPropagation()}
+            onClick={(e: React.MouseEvent<HTMLDivElement>) =>
+              e.stopPropagation()
+            }
           >
 
             {/* Close Button */}
