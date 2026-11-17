@@ -98,7 +98,7 @@ export default function HeroSection() {
               <div className="dashboard-user">
                 <div className="user-avatar">JA</div>
                 <div>
-                  <strong>Junaid Ahmed</strong>
+                  <strong>Ashraful Alam</strong>
                   <p>YouTube Growth &amp; Digital Marketing Expert</p>
                 </div>
                 <span className="verified">✓</span>

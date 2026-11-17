@@ -30,7 +30,7 @@ export default function AboutSection() {
           <div className="col-lg-6">
             <div className="about-content">
               <h3>
-                I'm Junaid Ahmed,
+                I'm Ashraful Alam,
                 <span> YouTube SEO & Digital Marketing Expert.</span>
               </h3>
 

@@ -60,7 +60,7 @@ a {
   z-index: 1000;
   width: 100%;
   padding: 12px 0;
-  background: #020D20;
+  background: #A8B51B;
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -189,7 +189,7 @@ a {
 }
 
 .navbar-link {
-  color: #A7B3C5;
+  color: #FFFFFF;
   font-size: 11px;
   font-weight: 500;
   white-space: nowrap;
@@ -510,13 +510,7 @@ a {
 ========================= */
 
 .hero-section {
-  background:
-    radial-gradient(
-      circle at 75% 45%,
-      rgba(21, 159, 245, 0.12),
-      transparent 35%
-    ),
-    #020D20;
+  background: radial-gradient( ellipse at 50% 0%, #42491B 0%, #202414 45%, #10120D 100% );
   padding: 75px 0;
   min-height: 470px;
   display: flex;
@@ -567,7 +561,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  background: linear-gradient(90deg, #087FE5, #20B5F7);
+  background: #A8B51B;
   color: #fff;
   padding: 11px 19px;
   border-radius: 7px;
@@ -644,13 +638,11 @@ a {
   margin: 20px auto;
   padding: 25px;
   min-height: 290px;
-  background:
-    radial-gradient(
-      circle at 65% 20%,
-      rgba(21, 159, 245, 0.24),
-      transparent 45%
-    ),
-    linear-gradient(135deg, #0D2C4D, #071A32);
+  background: linear-gradient(
+    145deg,
+    #303820 0%,
+    #1D2416 100%
+  );
   border: 1px solid rgba(21, 159, 245, 0.2);
   border-radius: 16px;
   box-shadow: 0 15px 50px rgba(0, 0, 0, 0.25);
@@ -733,15 +725,27 @@ a {
 .growth-notification {
   position: absolute;
   left: -25px;
-  top: 45%;
+  top: 60%;
   display: flex;
   align-items: center;
   gap: 9px;
-  background: #0A2744;
-  border: 1px solid rgba(21, 159, 245, 0.3);
+  background: #303820;
+  border: 1px solid rgba(168, 181, 27, 0.3);
   padding: 10px 14px;
   border-radius: 9px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+
+  animation: floatCard 3s ease-in-out infinite;
+}
+
+@keyframes floatCard {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
 }
 
 .notification-icon {
@@ -843,7 +847,7 @@ a {
 ========================= */
 
 .about-section {
-  background: #041329;
+  background: #2b3020;
   padding: 85px 0;
 }
 
@@ -1065,13 +1069,12 @@ a {
 ========================= */
 
 .services-section {
-  background:
-    radial-gradient(
-      circle at 10% 10%,
-      rgba(21, 159, 245, 0.09),
-      transparent 35%
-    ),
-    #041329;
+  background: radial-gradient(
+    ellipse at 80% 50%,
+    #30391A 0%,
+    #1C2115 40%,
+    #11130E 100%
+  );
   padding: 85px 0;
 }
 
@@ -1084,9 +1087,10 @@ a {
   min-height: 175px;
   padding: 20px 17px;
   background: linear-gradient(
-    145deg,
-    #0A203A,
-    #071A32
+    135deg,
+    #11130E 0%,
+    #252B19 50%,
+    #171A12 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
@@ -1167,13 +1171,12 @@ a {
 ========================= */
 
 .case-studies-section {
-  background:
-    radial-gradient(
-      circle at 90% 15%,
-      rgba(21, 159, 245, 0.08),
-      transparent 35%
-    ),
-    #020D20;
+  background: linear-gradient(
+    120deg,
+    #202619 0%,
+    #303A1D 50%,
+    #151910 100%
+  );
   padding: 85px 0;
 }
 
@@ -1193,8 +1196,8 @@ a {
 }
 
 .case-filter {
-  background: #0A203A;
-  color: #A7B3C5;
+  background: #A8B51B;
+  color: #11130E;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
   padding: 7px 15px;
@@ -1205,9 +1208,9 @@ a {
 
 .case-filter:hover,
 .case-filter.active {
-  background: #159FF5;
-  color: #fff;
-  border-color: #159FF5;
+  background: #C0CE2A;
+  color: #11130E;
+  border-color: #C0CE2A;
 }
 
 /* Case Card */
@@ -1217,8 +1220,8 @@ a {
   overflow: hidden;
   background: linear-gradient(
     145deg,
-    #0A203A,
-    #071A32
+    #292F20 0%,
+    #1C2117 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 11px;
@@ -1344,13 +1347,12 @@ a {
 ========================= */
 
 .certifications-section {
-  background:
-    radial-gradient(
-      circle at 10% 15%,
-      rgba(21, 159, 245, 0.08),
-      transparent 35%
-    ),
-    #041329;
+  background: linear-gradient(
+      135deg,
+      #151A12 0%,
+      #222B19 50%,
+      #191E14 100%
+    );
   padding: 85px 0;
 }
 
@@ -1370,8 +1372,8 @@ a {
   padding: 12px;
   background: linear-gradient(
     145deg,
-    #0A203A,
-    #071A32
+    #293020 0%,
+    #1B2117 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 11px;
@@ -1477,7 +1479,7 @@ a {
 
 
 /* =========================
-   CERTIFICATE CARD CLICK
+  CERTIFICATE CARD CLICK
 ========================= */
 
 .certificate-card {
@@ -1676,7 +1678,7 @@ a {
 
 
 /* =========================
-   MODAL ANIMATION
+  MODAL ANIMATION
 ========================= */
 
 @keyframes certificateFadeIn {
@@ -1770,13 +1772,12 @@ a {
 ========================= */
 
 .contact-section {
-  background:
-    radial-gradient(
-      circle at 10% 10%,
-      rgba(21, 159, 245, 0.08),
-      transparent 35%
-    ),
-    #020D20;
+  background: linear-gradient(
+    135deg,
+    #252D18 0%,
+    #171C12 50%,
+    #30391B 100%
+  );
   padding: 85px 0;
 }
 
@@ -1789,11 +1790,7 @@ a {
 .contact-info-card,
 .contact-form-card {
   height: 100%;
-  background: linear-gradient(
-    145deg,
-    #0A203A,
-    #071A32
-  );
+  background: #292F20;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 13px;
   padding: 25px;
@@ -1937,7 +1934,7 @@ a {
 .contact-form-card input,
 .contact-form-card textarea {
   width: 100%;
-  background: #0B203B;
+  background: #171B13;
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 7px;
   padding: 12px 13px;
@@ -1966,7 +1963,7 @@ a {
 
 .contact-submit-btn {
   width: 100%;
-  background: linear-gradient(90deg, #087FE5, #20B5F7);
+  background: #A8B51B;
   border: none;
   border-radius: 7px;
   padding: 13px;
@@ -2009,7 +2006,7 @@ a {
 ========================= */
 
 .portfolio-footer {
-  background: #020B19;
+  background: #A8B51B;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   padding: 25px 0 15px;
 }
@@ -2048,10 +2045,11 @@ a {
   justify-content: center;
   flex-wrap: wrap;
   gap: 18px;
+  text-decoration: none;
 }
 
 .footer-nav a {
-  color: #A7B3C5;
+  color: #FFFFFF;
   font-size: 9px;
   transition: 0.3s;
 }
@@ -2100,7 +2098,7 @@ a {
 }
 
 .footer-bottom p {
-  color: #7F90A5;
+  color: #FFFFFF;
   font-size: 9px;
   margin: 0;
 }
