@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 
 "use client";
 
@@ -10,7 +11,7 @@ const caseStudies = [
     title: "YouTube Channel Growth & Branding",
     description:
       "Improved channel branding, SEO optimization and organic audience growth.",
-    image: "/projects/project-1.jpg",
+    image: "/proven/case1.jpg",
     results: [
       { value: "+45%", label: "Views" },
       { value: "+32%", label: "CTR" },
@@ -23,7 +24,7 @@ const caseStudies = [
     title: "YouTube Channel Optimization",
     description:
       "Created a complete optimization strategy to improve search visibility.",
-    image: "/projects/project-2.jpg",
+    image: "/proven/case2.png",
     results: [
       { value: "+60%", label: "Views" },
       { value: "+25%", label: "CTR" },
@@ -36,7 +37,7 @@ const caseStudies = [
     title: "YouTube Video SEO",
     description:
       "Improved video rankings through keyword research and SEO techniques.",
-    image: "/projects/project-3.jpg",
+    image: "/proven/case3.png",
     results: [
       { value: "+80%", label: "Views" },
       { value: "+35%", label: "CTR" },
@@ -49,7 +50,7 @@ const caseStudies = [
     title: "Channel SEO Optimization",
     description:
       "Optimized channel content and metadata for better organic performance.",
-    image: "/projects/project-4.jpg",
+    image: "/proven/case4.png",
     results: [
       { value: "+55%", label: "Views" },
       { value: "+40%", label: "CTR" },
@@ -62,7 +63,7 @@ const caseStudies = [
     title: "Video Promotion Campaign",
     description:
       "Executed a targeted promotion strategy to increase video visibility.",
-    image: "/projects/project-5.jpg",
+    image: "/proven/case5.png",
     results: [
       { value: "+70%", label: "Views" },
       { value: "+28%", label: "Engagement" },
@@ -75,7 +76,7 @@ const caseStudies = [
     title: "YouTube Content Promotion",
     description:
       "Improved video discoverability through content and SEO optimization.",
-    image: "/projects/project-6.jpg",
+    image: "/proven/case6.png",
     results: [
       { value: "+65%", label: "Views" },
       { value: "+30%", label: "CTR" },
@@ -88,7 +89,7 @@ const caseStudies = [
     title: "Search Visibility Recovery",
     description:
       "Improved channel search visibility with a strategic optimization plan.",
-    image: "/projects/project-7.jpg",
+    image: "/proven/case4.png",
     results: [
       { value: "+75%", label: "Views" },
       { value: "+42%", label: "CTR" },
@@ -101,7 +102,7 @@ const caseStudies = [
     title: "Organic Channel Growth",
     description:
       "Used organic growth techniques to improve channel performance.",
-    image: "/projects/project-8.jpg",
+    image: "/proven/case6.png",
     results: [
       { value: "+90%", label: "Views" },
       { value: "+38%", label: "CTR" },
@@ -119,7 +120,9 @@ const categories = [
 ];
 
 export default function CaseStudiesSection() {
+
   const [activeCategory, setActiveCategory] = useState("All");
+  const [selectedStudy, setSelectedStudy] = useState(null);
 
   const filteredStudies =
     activeCategory === "All"
@@ -174,11 +177,12 @@ export default function CaseStudiesSection() {
               <div className="case-card">
 
                 {/* Project Image */}
-                <div className="case-image">
-                  <img
-                    src={study.image}
-                    alt={study.title}
-                  />
+                <div
+                    className="case-image"
+                    onClick={() => setSelectedStudy(study)}
+                    style={{ cursor: "pointer" }}
+                  >
+                    <img src={study.image} alt={study.title} />
                 </div>
 
                 {/* Project Content */}
@@ -211,6 +215,62 @@ export default function CaseStudiesSection() {
           ))}
 
         </div>
+
+
+        {/* Case Study Modal */}
+        {selectedStudy && (
+          <div
+            className="case-modal-overlay"
+            onClick={() => setSelectedStudy(null)}
+          >
+            <div
+              className="case-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="case-modal-close"
+                onClick={() => setSelectedStudy(null)}
+              >
+                &times;
+              </button>
+
+              {/* Left Image */}
+              <div className="case-modal-image">
+                <img
+                  src={selectedStudy.image}
+                  alt={selectedStudy.title}
+                />
+              </div>
+
+              {/* Right Content */}
+              <div className="case-modal-content">
+
+                <span className="case-category">
+                  {selectedStudy.category}
+                </span>
+
+                <h2>{selectedStudy.title}</h2>
+
+                <p>{selectedStudy.description}</p>
+
+                <h4>Project Results</h4>
+
+                <div className="case-results">
+                  {selectedStudy.results.map((result) => (
+                    <div
+                      className="case-result-item"
+                      key={result.label}
+                    >
+                      <strong>{result.value}</strong>
+                      <span>{result.label}</span>
+                    </div>
+                  ))}
+                </div>
+
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

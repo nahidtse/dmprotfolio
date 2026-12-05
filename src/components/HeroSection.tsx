@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 
 export default function HeroSection() {
   return (
@@ -8,9 +9,7 @@ export default function HeroSection() {
           {/* Left Content */}
           <div className="col-lg-6 hero-content">
 
-            <span className="hero-badge">
-              ✦ AVAILABLE FOR FREELANCE PROJECTS
-            </span>
+            <span className="hero-badge"> ✦ AVAILABLE FOR FREELANCE PROJECTS </span>
 
             <h1>
               Grow Your
@@ -96,7 +95,8 @@ export default function HeroSection() {
               </div>
 
               <div className="dashboard-user">
-                <div className="user-avatar">JA</div>
+                <img src="/profile/profile1.png" alt="Ashraful Alam" className="brand-avatar" />
+                
                 <div>
                   <strong>Ashraful Alam</strong>
                   <p>YouTube Growth &amp; Digital Marketing Expert</p>
