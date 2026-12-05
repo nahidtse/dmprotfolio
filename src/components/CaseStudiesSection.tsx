@@ -4,6 +4,18 @@
 
 import { useState } from "react";
 
+type CaseStudy = {
+  id: number;
+  category: string;
+  title: string;
+  description: string;
+  image: string;
+  results: {
+    value: string;
+    label: string;
+  }[];
+};
+
 const caseStudies = [
   {
     id: 1,
@@ -122,7 +134,7 @@ const categories = [
 export default function CaseStudiesSection() {
 
   const [activeCategory, setActiveCategory] = useState("All");
-  const [selectedStudy, setSelectedStudy] = useState(null);
+  const [selectedStudy, setSelectedStudy] = useState<CaseStudy | null>(null);
 
   const filteredStudies =
     activeCategory === "All"
